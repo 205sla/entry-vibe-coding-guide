@@ -55,7 +55,7 @@ AI 코딩 도우미(Codex, Claude Code 등)에게 [entry-vibe-coding](https://gi
 ## AI 검색·답변용 문서 구성 (GEO/AEO)
 
 - `#questions`의 질문 7개는 화면에 펼쳐진 HTML로 제공하며, 각 질문에 고유 주소(`#faq-…`)를 둔다. 기존 설치·제작 프롬프트와 함께 사람과 검색 도구가 같은 본문을 읽는다.
-- `#sources`에 관리자, 내용 확인일, 프로젝트 원문과 확인 당시 버전을 표시한다. JSON-LD의 `about`은 대상 저장소, `citation`은 실제 근거 문서, `lastReviewed`는 본문 확인일과 일치시킨다. 설치 요구사항은 `f144309e4831d49f1f4275f0ca29a957892b6215`의 README·CLAUDE·새 환경 설치 문서로 대조했다.
+- `#sources`에 관리자, 내용 확인일, 프로젝트 원문과 확인 당시 버전을 표시한다. JSON-LD의 `about`은 대상 저장소, `citation`은 실제 근거 문서, `lastReviewed`는 본문 확인일과 일치시킨다. 설치 요구사항은 `bee5748bae09c2ff4b80588f9fac7f7259f6c023`의 README·CLAUDE·새 환경 설치 문서로 대조했다.
 - `llms.txt`는 문서 안내를 원하는 AI 도구가 원문을 찾도록 돕는 보조 파일이다. HTML의 `rel="describedby"`와 본문의 링크로 발견할 수 있다. Google Search는 이 파일을 특별하게 사용하지 않으며, AI 검색 노출이나 순위 상승을 보장하지 않는다. 명령 전체를 복제하지 않고 정본 문서에 연결해 내용 불일치를 줄인다.
 - `robots.txt`의 `User-agent: * / Allow: /`는 OAI-SearchBot·Googlebot·Bingbot을 포함한 검색봇 수집을 허용한다. OpenAI의 검색용 OAI-SearchBot과 학습용 GPTBot은 별도 설정이다. 이번 작업에서는 기존 수집 정책을 유지했다.
 - Google의 FAQ 리치 결과는 2026-05-07 종료되어, FAQ 확장 노출을 목적으로 별도 스키마를 추가하지 않는다. 질문·답변은 독자가 내용을 찾기 쉽게 구성하고, 기존 사이트·페이지·영상 구조화 데이터는 실제 본문에 맞춘다.
@@ -71,7 +71,7 @@ AI 코딩 도우미(Codex, Claude Code 등)에게 [entry-vibe-coding](https://gi
 
 1. [AGENTS.md](https://github.com/205sla/entry-vibe-coding/blob/main/AGENTS.md), [CLAUDE.md](https://github.com/205sla/entry-vibe-coding/blob/main/CLAUDE.md), [README](https://github.com/205sla/entry-vibe-coding/blob/main/README.md), [설치 문서](https://github.com/205sla/entry-vibe-coding/blob/main/knowledge/17-cold-clone.md)와 대조한다. 설치 문구에서 준비만 요청하고, 새 작품은 전달할 파일의 실제 조작을 확인하도록 한다.
 2. 복사할 원문은 `index.html`의 `pre > code` 세 곳에서만 관리한다. 앞뒤 공백이나 줄바꿈이 복사되지 않도록 주의하고 `<`와 `&`는 각각 `&lt;`, `&amp;`로 적는다. 버튼의 `data-target`이 해당 `pre`의 고유 ID와 맞아야 한다.
-3. 이미 설치된 도구를 유지하고 교체 전 확인한다. Node.js는 22 권장, 최소 20.9다. 설치 순서는 `npm install`, `npm run setup`, `npx playwright install chromium`, `npm run verify:setup`이다. 마지막 명령은 구조, 편집기 부팅, 기존 작품의 키 입력과 실행을 확인한다. 전체 검사인 `npm run verify`는 공용 도구를 고칠 때 쓴다.
+3. 이미 설치된 도구를 유지하고 교체 전 확인한다. Node.js는 22 권장, 최소 20.9다. 설치 순서는 `npm install`, `npm run setup`, `npx playwright install chromium`, `npm run verify:setup`이다. 업데이트 직후에는 `node_modules`가 있어도 이 순서대로 진행한다. 마지막 명령은 설치한 패키지 버전, 파일 구조, 편집기 부팅, 기존 작품의 키 입력과 실행을 확인한다. 전체 검사인 `npm run verify`는 공용 도구를 고칠 때 쓴다.
 4. 영상에서 안내한 제작 사이클, 검증 사다리, `play-check`는 CLAUDE.md로 연결한다. 첫 장면 관찰과 최종 작품의 점수·종료·편집기 저장 확인을 구분한다. 접힌 항목은 `#existing`, `#update`로 바로 열 수 있다.
 5. 확인한 하네스 커밋과 날짜를 본문, 이 파일, `llms.txt`에 맞추고 JSON-LD와 사이트맵의 날짜를 갱신한다. FAQ가 화면에 보이는지 점검한다.
 
@@ -84,7 +84,7 @@ AI 코딩 도우미(Codex, Claude Code 등)에게 [entry-vibe-coding](https://gi
 
 ## 바뀐 기록
 
-- 2026-12-14 — 빈 폴더와 기존 폴더의 설치 문구를 줄이고 새 작품의 동작 확인, 새 대화, 파일 보존과 업데이트 안내를 정리했다. 시작 링크와 자동 복사가 막혔을 때의 대체 동작을 보강하고 공개 페이지의 일관성 검사를 추가했다.
+- 2026-12-14 — 빈 폴더와 기존 폴더의 설치 문구를 줄이고 새 작품의 동작 확인, 새 대화, 파일 보존과 업데이트 안내를 정리했다. 업데이트 뒤 예전 패키지가 남는 경우를 확인해 설치 순서를 기존 폴더용 요청에 명시했다. 시작 링크와 자동 복사가 막혔을 때의 대체 동작을 보강하고 공개 페이지의 일관성 검사를 추가했다.
 
 - 2026-10-18 — 유저 검색·AI 검사 사이트와 같은 형태의 ‘다른 도구 보러가기’ 버튼을 하단에 추가했다. 도구 모음을 새 탭으로 열며, 작은 화면·어두운 테마·키보드 초점 표시를 지원한다.
 - 2026-10-18 — 같은 작업 폴더에서 새 작품을 만들 때 환경 준비를 반복할 필요가 없다는 질문·답변을 추가했다. 새 대화에서 이어가는 방법과 새 폴더·다른 컴퓨터에서 준비가 필요한 경우를 설명하고, 환경 준비 단계와 `llms.txt`에서 연결했다.
