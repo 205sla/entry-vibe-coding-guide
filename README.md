@@ -3,12 +3,12 @@
 AI 코딩 도우미(Codex, Claude Code 등)에게 [entry-vibe-coding](https://github.com/205sla/entry-vibe-coding)
 저장소 링크를 주고 엔트리 작품을 만드는 법을 설명하는 한 페이지짜리 정적 사이트다.
 환경 준비·게임 요청 프롬프트를 버튼 하나로 복사할 수 있다.
-페이지 상단에서 [무료 GPT로 엔트리 바이브코딩 하는 법](https://www.youtube.com/watch?v=BsLaQeJpaKE) 영상을 볼 수 있다.
+상단 목차의 **사용법 영상**을 누르면 [무료 GPT로 엔트리 바이브코딩 하는 법](https://www.youtube.com/watch?v=BsLaQeJpaKE) 영상을 볼 수 있다.
 하단의 ‘다른 도구 보러가기’ 버튼은 [도구.엔트리.org](https://entry-tools.205.kr/) 도구 모음을 새 탭으로 연다.
 
 - 라이브: https://바이브코딩.엔트리.org/ (`https://xn--o01b54khubg9qb1j.xn--oy2b95t44j.org/`)
   — 옛 주소 `205sla.github.io/entry-vibe-coding-guide/` 는 여기로 넘어간다.
-- 배포: GitHub Pages — `main` 브랜치 루트(`/`). 푸시하면 1~2분 뒤 반영된다.
+- 배포: GitHub Pages — `main` 브랜치 루트(`/`). 배포 작업이 끝나면 공개 주소의 본문과 복사 결과를 다시 확인한다.
 
 ## 도메인 (2026-10-01 연결)
 
@@ -23,7 +23,8 @@ AI 코딩 도우미(Codex, Claude Code 등)에게 [entry-vibe-coding](https://gi
 | --- | --- |
 | `index.html` | 본문과 프롬프트 원문(`<pre id="prompt-…">`) |
 | `style.css` | 스타일(밝은/어두운 테마 자동) |
-| `app.js` | 복사 버튼 — `navigator.clipboard`, 안 되면 textarea 폴백 |
+| `app.js` | 원문 복사, 실패 시 대체 복사·직접 선택, 접힌 링크 열기 |
+| `.github/tests/guide.test.mjs` | 버튼, 프롬프트, 링크, 날짜, 버전과 구조화 데이터 검사 |
 | `robots.txt` · `sitemap.xml` | 검색엔진 수집 안내와 대표 URL 목록 |
 | `llms.txt` | AI 도구와 독자를 위한 짧은 문서 길잡이 |
 | `indexnow-key.txt` | IndexNow 페이지 갱신 요청용 공개 검증 파일 |
@@ -54,7 +55,7 @@ AI 코딩 도우미(Codex, Claude Code 등)에게 [entry-vibe-coding](https://gi
 ## AI 검색·답변용 문서 구성 (GEO/AEO)
 
 - `#questions`의 질문 7개는 화면에 펼쳐진 HTML로 제공하며, 각 질문에 고유 주소(`#faq-…`)를 둔다. 기존 설치·제작 프롬프트와 함께 사람과 검색 도구가 같은 본문을 읽는다.
-- `#sources`에 관리자, 내용 확인일, 프로젝트 원문과 확인 당시 버전을 표시한다. JSON-LD의 `about`은 대상 저장소, `citation`은 실제 근거 문서, `lastReviewed`는 본문 확인일과 일치시킨다. 설치 요구사항은 `ee4709bdff441190a30782f2cd419a4463850874`의 README·CLAUDE·새 환경 설치 문서로 대조했다.
+- `#sources`에 관리자, 내용 확인일, 프로젝트 원문과 확인 당시 버전을 표시한다. JSON-LD의 `about`은 대상 저장소, `citation`은 실제 근거 문서, `lastReviewed`는 본문 확인일과 일치시킨다. 설치 요구사항은 `f144309e4831d49f1f4275f0ca29a957892b6215`의 README·CLAUDE·새 환경 설치 문서로 대조했다.
 - `llms.txt`는 문서 안내를 원하는 AI 도구가 원문을 찾도록 돕는 보조 파일이다. HTML의 `rel="describedby"`와 본문의 링크로 발견할 수 있다. Google Search는 이 파일을 특별하게 사용하지 않으며, AI 검색 노출이나 순위 상승을 보장하지 않는다. 명령 전체를 복제하지 않고 정본 문서에 연결해 내용 불일치를 줄인다.
 - `robots.txt`의 `User-agent: * / Allow: /`는 OAI-SearchBot·Googlebot·Bingbot을 포함한 검색봇 수집을 허용한다. OpenAI의 검색용 OAI-SearchBot과 학습용 GPTBot은 별도 설정이다. 이번 작업에서는 기존 수집 정책을 유지했다.
 - Google의 FAQ 리치 결과는 2026-05-07 종료되어, FAQ 확장 노출을 목적으로 별도 스키마를 추가하지 않는다. 질문·답변은 독자가 내용을 찾기 쉽게 구성하고, 기존 사이트·페이지·영상 구조화 데이터는 실제 본문에 맞춘다.
@@ -68,14 +69,22 @@ AI 코딩 도우미(Codex, Claude Code 등)에게 [entry-vibe-coding](https://gi
 
 ## 프롬프트를 고칠 때
 
-- 프롬프트의 명령·순서는 entry-vibe-coding 저장소의 `CLAUDE.md`("환경 준비"·검증 사다리)와 `README.md`(빠른 시작)가 정본이다.
-  그쪽이 바뀌면 이 페이지의 프롬프트도 같이 맞춘다.
-- 프롬프트 원문은 `index.html` 의 `<pre>` 안에 그대로 있다. `<`·`&` 는 `&lt;`·`&amp;` 로 적는다.
-- 환경 준비 확인의 `npx playwright test -g "loads with no page errors"` 는 entry-vibe-coding `tests/e2e.spec.js` 의 편집기 부팅 테스트 이름이다.
-  전체 `npm run test:e2e`(30개, 느린 PC 에선 20분)는 저장소를 고칠 때만 필요하다. 그 테스트 이름이 바뀌면 여기도 고친다.
-- 환경은 사람마다 다르다. 이미 깔린 Node·git 은 그대로 쓰고 없을 때만 설치하게 하고, 이미 있는 프로그램은 지우거나 바꾸지 않게 한다.
+1. [AGENTS.md](https://github.com/205sla/entry-vibe-coding/blob/main/AGENTS.md), [CLAUDE.md](https://github.com/205sla/entry-vibe-coding/blob/main/CLAUDE.md), [README](https://github.com/205sla/entry-vibe-coding/blob/main/README.md), [설치 문서](https://github.com/205sla/entry-vibe-coding/blob/main/knowledge/17-cold-clone.md)와 대조한다. 설치 문구에서 준비만 요청하고, 새 작품은 전달할 파일의 실제 조작을 확인하도록 한다.
+2. 복사할 원문은 `index.html`의 `pre > code` 세 곳에서만 관리한다. 앞뒤 공백이나 줄바꿈이 복사되지 않도록 주의하고 `<`와 `&`는 각각 `&lt;`, `&amp;`로 적는다. 버튼의 `data-target`이 해당 `pre`의 고유 ID와 맞아야 한다.
+3. 이미 설치된 도구를 유지하고 교체 전 확인한다. Node.js는 22 권장, 최소 20.9다. 설치 순서는 `npm install`, `npm run setup`, `npx playwright install chromium`, `npm run verify:setup`이다. 마지막 명령은 구조, 편집기 부팅, 기존 작품의 키 입력과 실행을 확인한다. 전체 검사인 `npm run verify`는 공용 도구를 고칠 때 쓴다.
+4. 영상에서 안내한 제작 사이클, 검증 사다리, `play-check`는 CLAUDE.md로 연결한다. 첫 장면 관찰과 최종 작품의 점수·종료·편집기 저장 확인을 구분한다. 접힌 항목은 `#existing`, `#update`로 바로 열 수 있다.
+5. 확인한 하네스 커밋과 날짜를 본문, 이 파일, `llms.txt`에 맞추고 JSON-LD와 사이트맵의 날짜를 갱신한다. FAQ가 화면에 보이는지 점검한다.
+
+## 배포 전후 확인
+
+- `node --test .github/tests/guide.test.mjs`를 실행한다. 외부 패키지 없이 Node.js 22로 검사하며 PR과 main에서도 같은 명령을 쓴다.
+- PC와 작은 화면에서 시작 링크, 영상, 세 복사 버튼, 접힌 답변을 연다. HTTPS나 localhost에서 복사한 문자열과 각 `pre.textContent`를 줄 단위로 대조한다. 운영체제의 CRLF와 LF 차이만 정규화한다.
+- 자동 복사 권한이 없어도 직접 선택할 수 있는지 확인한다. 키보드와 터치, 밝은 화면과 어두운 화면으로 점검한다.
+- Pages 작업이 성공하면 대표 HTTPS 주소에서 파일 버전과 복사 원문을 다시 확인한다.
 
 ## 바뀐 기록
+
+- 2026-12-14 — 빈 폴더와 기존 폴더의 설치 문구를 줄이고 새 작품의 동작 확인, 새 대화, 파일 보존과 업데이트 안내를 정리했다. 시작 링크와 자동 복사가 막혔을 때의 대체 동작을 보강하고 공개 페이지의 일관성 검사를 추가했다.
 
 - 2026-10-18 — 유저 검색·AI 검사 사이트와 같은 형태의 ‘다른 도구 보러가기’ 버튼을 하단에 추가했다. 도구 모음을 새 탭으로 열며, 작은 화면·어두운 테마·키보드 초점 표시를 지원한다.
 - 2026-10-18 — 같은 작업 폴더에서 새 작품을 만들 때 환경 준비를 반복할 필요가 없다는 질문·답변을 추가했다. 새 대화에서 이어가는 방법과 새 폴더·다른 컴퓨터에서 준비가 필요한 경우를 설명하고, 환경 준비 단계와 `llms.txt`에서 연결했다.
