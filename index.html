@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>엔트리 바이브코딩 시작하기 | AI로 엔트리 게임 만들기</title>
-  <meta name="description" content="Codex·Claude Code 같은 AI 코딩 도우미로 엔트리 게임을 만드는 방법을 안내합니다. 사용법 영상, 환경 설치와 .ent 작품 제작에 쓰는 복사용 프롬프트, 오류 해결 방법을 확인하세요.">
+  <meta name="description" content="환경 준비와 사과 받기 게임 요청을 복사해 AI 코딩 도우미에 붙여 넣으세요. 엔트리 .ent 파일을 열고 고치는 법, 사용법 영상과 오류 해결 방법을 안내합니다.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://xn--o01b54khubg9qb1j.xn--oy2b95t44j.org/">
   <link rel="describedby" href="/llms.txt" type="text/plain" title="프로젝트 문서 안내">
   <meta property="og:title" content="엔트리 바이브코딩 시작하기 | AI로 엔트리 게임 만들기">
-  <meta property="og:description" content="Codex·Claude Code 같은 AI 코딩 도우미로 엔트리 게임을 만드는 방법을 안내합니다. 사용법 영상, 환경 설치와 .ent 작품 제작에 쓰는 복사용 프롬프트, 오류 해결 방법을 확인하세요.">
+  <meta property="og:description" content="환경 준비와 사과 받기 게임 요청을 복사해 AI 코딩 도우미에 붙여 넣으세요. 엔트리 .ent 파일을 열고 고치는 법, 사용법 영상과 오류 해결 방법을 안내합니다.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://xn--o01b54khubg9qb1j.xn--oy2b95t44j.org/">
   <meta property="og:site_name" content="엔트리 바이브코딩">
@@ -44,7 +44,7 @@
         "@id": "https://xn--o01b54khubg9qb1j.xn--oy2b95t44j.org/#webpage",
         "url": "https://xn--o01b54khubg9qb1j.xn--oy2b95t44j.org/",
         "name": "엔트리 바이브코딩 시작하기 | AI로 엔트리 게임 만들기",
-        "description": "Codex·Claude Code 같은 AI 코딩 도우미로 엔트리 게임을 만드는 방법을 안내합니다. 사용법 영상, 환경 설치와 .ent 작품 제작에 쓰는 복사용 프롬프트, 오류 해결 방법을 확인하세요.",
+        "description": "환경 준비와 사과 받기 게임 요청을 복사해 AI 코딩 도우미에 붙여 넣으세요. 엔트리 .ent 파일을 열고 고치는 법, 사용법 영상과 오류 해결 방법을 안내합니다.",
         "inLanguage": "ko-KR",
         "isPartOf": { "@id": "https://xn--o01b54khubg9qb1j.xn--oy2b95t44j.org/#website" },
         "hasPart": { "@id": "https://xn--o01b54khubg9qb1j.xn--oy2b95t44j.org/#video" },
@@ -58,11 +58,13 @@
         },
         "citation": [
           "https://github.com/205sla/entry-vibe-coding/blob/main/README.md",
+          "https://github.com/205sla/entry-vibe-coding/blob/main/AGENTS.md",
           "https://github.com/205sla/entry-vibe-coding/blob/main/CLAUDE.md",
+          "https://github.com/205sla/entry-vibe-coding/blob/main/knowledge/05-host-editor.md",
           "https://github.com/205sla/entry-vibe-coding/blob/main/knowledge/17-cold-clone.md"
         ],
-        "lastReviewed": "2026-10-18",
-        "dateModified": "2026-10-18"
+        "lastReviewed": "2026-12-14",
+        "dateModified": "2026-12-14"
       },
       {
         "@type": "VideoObject",
@@ -82,27 +84,43 @@
   </script>
 </head>
 <body>
+  <a class="skip" href="#step1">환경 준비로 건너뛰기</a>
   <header class="hero">
     <div class="wrap">
-      <p class="eyebrow">엔트리 × AI 코딩 도우미</p>
-      <h1>엔트리 바이브코딩 시작하기</h1>
-      <p class="lead">
-        엔트리 바이브코딩은 만들고 싶은 게임을 말로 설명하고,
-        AI 코딩 도우미와 함께 엔트리 작품을 만드는 방법입니다.
-      </p>
-      <p>
-        Codex, Claude Code 등 파일을 만들고 명령을 실행할 수 있는 AI 코딩 도우미에게
-        저장소 링크와 아래 프롬프트를 주세요. 엔트리 작품 파일(<code>.ent</code>) 제작과
-        <strong>실제 실행 결과 확인</strong>을 요청할 수 있습니다.
-      </p>
-      <p class="repo">
-        저장소: <a href="https://github.com/205sla/entry-vibe-coding">github.com/205sla/entry-vibe-coding</a>
-      </p>
+      <div class="hero-intro">
+        <div>
+          <p class="eyebrow">엔트리 × AI 코딩 도우미</p>
+          <h1>엔트리 바이브코딩 시작하기</h1>
+          <p class="lead">만들고 싶은 작품을 말로 설명해 보세요. AI 코딩 도우미가 만든 <code>.ent</code> 파일을 엔트리에서 열고 블록과 그림을 직접 고칠 수 있어요.</p>
+        </div>
+        <svg class="harvest" viewBox="0 0 190 164" aria-hidden="true" focusable="false">
+          <g fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 70C19 13 94-8 148 23S184 148 117 151 1 128 10 70" fill="var(--wash)" stroke="none"/>
+            <path d="M28 57h12m-6-6v12m119 17h10m-5-5v10M49 88h6m-3-3v6" stroke="var(--accent)"/>
+            <path d="M75 27l-5-10M63 39l-10-6m69 37 5 8" stroke="#ec9253"/>
+            <g transform="rotate(12 97 50)" stroke="#662f32">
+              <path d="M95 34c-22-12-35 9-23 31 6 11 12 15 24 10 11 4 20 0 25-13 9-23-6-39-26-28Z" fill="#ff6456"/>
+              <path d="M79 51q-1-6 5-9" stroke="#fff3dc" stroke-width="5"/>
+              <path d="M95 34q2-11-9-18" stroke="#754332" stroke-width="5"/>
+              <path d="M96 28q0-15 22-18Q117 30 96 28Z" fill="#70cc82" stroke="#11684a"/>
+            </g>
+            <path d="M87 86v6m13-7v7" stroke="var(--accent)"/>
+            <g stroke="#764329">
+              <path d="M56 108h78l-9 31a6 6 0 0 1-6 4H71a6 6 0 0 1-6-4Z" fill="#ffbf54"/>
+              <path d="m76 113 4 24m15-24v24m19-24-4 24" stroke="#ce762f" stroke-width="6"/>
+              <rect x="49" y="98" width="92" height="15" rx="6" fill="#ffda85"/>
+            </g>
+            <path d="M41 121H16l8-8m-8 8 8 8m125-8h25l-8-8m8 8-8 8" stroke="var(--accent)" stroke-width="4"/>
+          </g>
+        </svg>
+      </div>
+      <nav class="route" aria-label="시작하기">
+        <a href="#step1"><span class="step">1</span> 환경 준비<span aria-hidden="true">↓</span></a>
+        <a href="#step2"><span class="step">2</span> 게임 만들기<span aria-hidden="true">↓</span></a>
+      </nav>
       <nav class="section-nav" aria-label="페이지 목차">
         <a href="#video">사용법 영상</a>
         <a href="#need">준비물</a>
-        <a href="#step1">환경 준비</a>
-        <a href="#step2">게임 만들기</a>
         <a href="#questions">자주 묻는 질문</a>
         <a href="#stuck">문제 해결</a>
         <a href="#sources">안내 기준·출처</a>
@@ -111,6 +129,56 @@
   </header>
 
   <main class="wrap">
+    <section aria-labelledby="step1">
+      <h2 id="step1"><span class="step">1</span> 환경 준비</h2>
+      <p>컴퓨터에서 빈 폴더를 하나 만드세요. Codex나 Claude Code처럼 파일을 만들고 명령을 실행할 수 있는 AI 코딩 도우미로 그 폴더를 열고 아래 요청을 복사해 대화창에 붙여 넣으세요.</p>
+      <p class="shortcut">준비를 마쳤다면 <a href="#step2">게임 만들기로 이동하세요</a>.</p>
+      <div class="prompt">
+        <div class="prompt-head">
+          <span class="prompt-title" id="prompt-setup-title">처음 쓰는 빈 폴더</span>
+          <button type="button" class="copy" data-target="prompt-setup" aria-label="처음 쓰는 빈 폴더 복사" aria-controls="prompt-setup">복사</button>
+        </div>
+        <pre id="prompt-setup" tabindex="0" aria-labelledby="prompt-setup-title"><code>이 빈 폴더에 https://github.com/205sla/entry-vibe-coding 저장소를 git clone으로 받아 환경만 준비해 줘. 작품은 아직 만들지 마. 다운로드나 캐시 저장에 승인이 필요하면 먼저 요청해 줘.
+node -v, npm -v, git --version으로 확인하고 없는 도구만 새 터미널에서도 쓸 수 있게 설치해 줘. 쓰던 도구는 그대로 둬. Node는 22를 권장하고, 20.9보다 낮으면 바꾸기 전에 물어봐 줘. PowerShell에서 막히면 npm.cmd와 npx.cmd를 써.
+받은 폴더의 AGENTS.md와 CLAUDE.md를 차례로 읽고 ‘환경 준비’를 따라 해 줘. 엔진은 빌드하지 마.
+npm run verify:setup까지 실행하고 다음에 열 폴더와 검사 결과, 실패한 이유를 한국어로 알려 줘.</code></pre>
+      </div>
+      <details class="alt" id="existing">
+        <summary>저장소를 이미 받았고 설치만 남았어요</summary>
+        <p><code>AGENTS.md</code>와 <code>package.json</code>이 있는 <code>entry-vibe-coding</code> 폴더를 열고 이 요청을 쓰세요. 예전에 받은 폴더라면 먼저 <a href="#update">업데이트 방법</a>을 확인하세요.</p>
+        <div class="prompt">
+          <div class="prompt-head">
+            <span class="prompt-title" id="prompt-setup-short-title">이미 받은 폴더에서 환경 준비</span>
+            <button type="button" class="copy" data-target="prompt-setup-short" aria-label="이미 받은 폴더에서 환경 준비 복사" aria-controls="prompt-setup-short">복사</button>
+          </div>
+          <pre id="prompt-setup-short" tabindex="0" aria-labelledby="prompt-setup-short-title"><code>이 폴더의 AGENTS.md와 CLAUDE.md를 차례로 읽고 환경만 준비해 줘. 작품은 만들지 마.
+쓰던 도구는 그대로 두고 바꿔야 하면 먼저 물어봐 줘. PowerShell에서 막히면 npm.cmd와 npx.cmd를 써.
+npm run verify:setup까지 실행하고 검사 결과와 못 한 단계, 그 이유를 한국어로 알려 줘.</code></pre>
+        </div>
+      </details>
+      <p class="note"><strong>준비가 끝나면</strong> 편집기가 열리고 예제의 공과 패들이 움직였는지 답변에서 확인하세요. 설치가 막히면 <a href="#stuck">오류별 해결 방법</a>을 참고하세요.</p>
+    </section>
+
+    <section aria-labelledby="step2">
+      <h2 id="step2"><span class="step">2</span> 게임 만들기</h2>
+      <p>준비가 끝나면 같은 대화에 아래 예시를 붙여 넣으세요. 새 대화를 열 때는 도우미가 알려 준 <strong>설치 폴더</strong>를 여세요. 보통 <code>entry-vibe-coding</code>입니다. <a href="#faq-setup-once">같은 폴더에서 설치를 반복할 필요는 없어요.</a></p>
+      <div class="prompt">
+        <div class="prompt-head">
+          <span class="prompt-title" id="prompt-game-title">사과 받기 게임</span>
+          <button type="button" class="copy" data-target="prompt-game" aria-label="사과 받기 게임 복사" aria-controls="prompt-game">복사</button>
+        </div>
+        <pre id="prompt-game" tabindex="0" aria-labelledby="prompt-game-title"><code>이 폴더에 사과 받기 게임을 .ent로 만들어 줘. 좌우 방향키를 누르는 동안 바구니가 움직이고, 떨어지는 사과를 하나 받으면 1점씩 오르게 해 줘. 세 번째로 놓치면 끝이야.
+점수와 놓친 개수, 조작법도 화면에 보여 줘. 완성한 파일을 직접 조작해 점수와 종료 조건을 확인하고 파일 위치를 알려 줘.</code></pre>
+      </div>
+      <p><strong>다른 작품도 만들어 보세요.</strong> 무엇을 누르면 어떻게 바뀌는지 한두 문장으로 적으세요.</p>
+      <ul class="ideas">
+        <li>“우산을 누르면 비가 그치고 무지개가 뜨는 그림책을 만들어 줘. 한 번 더 누르면 다시 비가 오게 해 줘.”</li>
+        <li>“사과 받기 게임에서 네 번째로 놓쳤을 때 끝나게 바꿔 줘. 안내도 고치고 이전 파일은 남겨 줘.”</li>
+      </ul>
+      <p>도우미가 설명만 하고 멈춘다면 “이 폴더에 소스와 새 <code>.ent</code> 파일을 만들어 줘. 완성한 파일을 직접 열고 처음부터 끝까지 조작해서 확인해 줘.”라고 덧붙이세요.</p>
+      <p class="note"><strong>완성한 작품은</strong> 답변에 나온 최신 <code>.ent</code> 파일로 열어 보세요. <a href="#faq-ent-file">작품 열고 고치기</a> · <a href="#faq-verification">검사 결과 읽기</a></p>
+    </section>
+
     <section aria-labelledby="video">
       <h2 id="video">영상으로 따라 하기</h2>
       <p><strong>무료 GPT로 엔트리 바이브코딩 하는 법</strong> — AI 코딩 도우미로 엔트리 작품을 만드는 과정을 소개하는 사용법 영상입니다.</p>
@@ -134,208 +202,96 @@
     <section aria-labelledby="need">
       <h2 id="need">준비물</h2>
       <ul class="checklist">
-        <li><strong>컴퓨터</strong> — Windows, macOS, Linux 모두 됩니다.</li>
-        <li><strong><a href="https://nodejs.org/ko">Node.js</a></strong> — 22 버전 권장(최소 18.18).</li>
-        <li><strong><a href="https://git-scm.com/downloads">git</a></strong> — 저장소를 받고, 나중에 업데이트(<code>git pull</code>)할 때 씁니다.</li>
-        <li><strong>인터넷</strong> — 처음 설치할 때 엔트리 엔진 등을 내려받습니다(수 분).</li>
-        <li><strong>AI 코딩 도우미</strong> — 명령을 직접 실행할 수 있는 것(Codex, Claude Code 등).</li>
+        <li><strong>컴퓨터와 AI 코딩 도우미</strong> · 파일을 읽고 쓰며 명령을 실행할 수 있어야 해요. 처음 설치할 때는 인터넷 연결도 필요합니다.</li>
+        <li><strong><a href="https://nodejs.org/ko">Node.js</a>와 npm</strong> · Node.js 22를 권장합니다. 이 프로젝트의 최소 버전은 20.9입니다.</li>
+        <li><strong><a href="https://git-scm.com/downloads">Git</a>과 tar</strong> · <a href="https://github.com/205sla/entry-vibe-coding">저장소</a>를 받고 설치 파일의 압축을 푸는 데 씁니다.</li>
+        <li><strong>검사용 브라우저</strong> · 도우미가 환경을 준비할 때 Playwright용 Chromium을 설치합니다.</li>
       </ul>
-      <p class="note">
-        Node.js와 git은 없어도 시작할 수 있습니다. 아래 환경 준비 프롬프트가 AI에게 먼저 설치 여부를 확인하게 하고,
-        이미 있으면 그대로 쓰고 없을 때만 설치하게 합니다. 미리 설치해 두면 준비 시간이 짧아집니다.
-        압축 해제에는 <code>tar</code>, 실행 검사에는 Playwright Chromium과 운영체제별 브라우저 실행 라이브러리도 필요합니다.
-        자세한 조건은 <a href="https://github.com/205sla/entry-vibe-coding/blob/main/knowledge/17-cold-clone.md">새 환경 설치 문서</a>에서 확인하세요.
-      </p>
-    </section>
-
-    <section aria-labelledby="step1">
-      <h2 id="step1"><span class="step">1</span> 환경 준비</h2>
-      <p>
-        빈 폴더를 AI 코딩 도우미의 작업 폴더로 열고 아래 프롬프트를 붙여 넣으세요.
-        설치와 확인 검사까지 알아서 진행하고, 무엇이 통과했는지 보고합니다.
-      </p>
-      <p class="note">이미 환경 준비를 마친 폴더라면
-        <a href="#faq-setup-once">처음부터 다시 설치하지 않아도 됩니다.</a></p>
-
-      <div class="prompt">
-        <div class="prompt-head">
-          <span class="prompt-title">환경 준비 — 빈 폴더에서 링크만 줄 때</span>
-          <button type="button" class="copy" data-target="prompt-setup">복사</button>
-        </div>
-        <pre id="prompt-setup"><code>https://github.com/205sla/entry-vibe-coding 저장소로 엔트리 작품을 만들 수 있게 이 PC에 환경을 준비해줘.
-
-1. 먼저 node -v, npm -v, git --version 으로 이미 설치된 것을 확인해.
-   - Windows PowerShell에서 npm·npx가 "스크립트를 실행할 수 없으므로"로 막히는 건 설치가 안 된 게 아니야.
-     npm.cmd·npx.cmd로 실행해(이후 단계도 같아).
-   - 있는 건 그대로 쓰고, 없는 것만 설치해(Node는 22 권장). 이미 있는 프로그램은 지우거나 바꾸지 마.
-     Node가 18.18보다 낮으면 바꾸기 전에 나에게 물어봐.
-   - 새로 설치했다면 AI 도구 안에서만이 아니라 내가 새 터미널 창을 열었을 때도 그 명령들이 되게 해 줘.
-2. 저장소를 이 폴더에 클론하고, 클론한 폴더의 AGENTS.md를 먼저 읽어. 거기서 안내하는 CLAUDE.md의
-   "환경 준비"를 그대로 따라 해.
-3. 순서는 npm install → npm run setup → npx playwright install chromium 이야.
-   Chromium은 꼭 npm install 뒤에 설치해.
-   이 세 명령은 인터넷 접속과 작업 폴더 밖 캐시(npm 캐시, 검사용 브라우저 폴더) 쓰기가 필요해.
-   명령마다 권한 승인이 필요한 환경이면 처음부터 그 권한을 요청해서 실행해.
-4. 엔트리 엔진(entryjs)은 절대 빌드하지 마. setup이 이미 빌드된 파일을 받아 온다.
-   setup이 실패하면 오류 메시지대로 조치한 뒤 다시 실행해.
-5. 설치가 끝나면 아래로 확인해:
-   - npm run test:smoke
-   - npx playwright test -g "loads with no page errors"   (편집기가 실제로 뜨는지)
-   - node tools/play-check.mjs tests/fixtures/bounce-ball.ent   (예제 게임이 실제로 움직이는지)
-6. 한국어로 보고해줘: Node·npm·git 버전과 새로 설치한 것, 통과한 단계, 실패했거나 못 한 단계와 그 이유,
-   편집기 여는 방법(npm start → http://localhost:3000). 게임은 아직 만들지 마.</code></pre>
-      </div>
-
-      <details class="alt">
-        <summary>저장소를 이미 받아서 그 폴더를 열었다면 (짧은 판)</summary>
-        <div class="prompt">
-          <div class="prompt-head">
-            <span class="prompt-title">환경 준비 — 클론한 폴더에서</span>
-            <button type="button" class="copy" data-target="prompt-setup-short">복사</button>
-          </div>
-          <pre id="prompt-setup-short"><code>이 폴더는 엔트리 작품 제작 저장소야. AGENTS.md를 먼저 읽고 CLAUDE.md의 "환경 준비"를 그대로 따라 해서
-환경을 준비해줘. node·npm·git은 이미 있으면 그대로 쓰고 없을 때만 설치해(내가 새 터미널에서도 쓸 수 있게).
-entryjs는 빌드하지 말고, PowerShell에서 npm·npx가 막히면 npm.cmd·npx.cmd를 써.
-끝나면 npm run test:smoke, npx playwright test -g "loads with no page errors",
-node tools/play-check.mjs tests/fixtures/bounce-ball.ent 로 확인하고,
-통과한 것과 못 한 것(이유 포함)을 한국어로 보고해줘. 게임은 아직 만들지 마.</code></pre>
-        </div>
-      </details>
-    </section>
-
-    <section aria-labelledby="step2">
-      <h2 id="step2"><span class="step">2</span> 게임 만들기</h2>
-      <p>
-        환경 준비가 끝난 같은 대화에서 만들고 싶은 게임을 말하세요. 아래는 예시입니다.
-        <strong>조작 방법, 점수, 끝나는 조건</strong>을 적어 주면 결과가 훨씬 좋아집니다.
-      </p>
-
-      <div class="prompt">
-        <div class="prompt-head">
-          <span class="prompt-title">게임 요청 — 예시: 사과 받기</span>
-          <button type="button" class="copy" data-target="prompt-game">복사</button>
-        </div>
-        <pre id="prompt-game"><code>사과 받기 게임 만들어줘. 방향키로 바구니를 좌우로 움직이고, 떨어지는 사과를 받으면 점수 +1, 3개 놓치면 게임 끝.
-CLAUDE.md의 제작 사이클과 검증 사다리를 따르고, play-check 보고가 내 요청과 맞는지 비교해서 알려줘.</code></pre>
-      </div>
-
-      <p class="note">
-        만든 작품은 <code>games/&lt;이름&gt;/&lt;이름&gt;_001.ent</code>처럼 번호가 붙어 저장되고, 고칠 때마다
-        <code>_002</code>, <code>_003</code>으로 새 파일이 생깁니다. 직접 보려면 <code>npm start</code>를 실행한 뒤
-        브라우저에서 <a href="http://localhost:3000">http://localhost:3000</a>을 열어 <code>.ent</code> 파일을 불러오세요.
-      </p>
+      <p class="note">도구를 미리 모두 설치할 필요는 없어요. 도우미가 설치와 실행 권한을 요청하면 명령과 사용 목적을 확인하세요. <a href="https://github.com/205sla/entry-vibe-coding/blob/main/knowledge/17-cold-clone.md">운영체제별 설치 조건 보기</a></p>
     </section>
 
     <section aria-labelledby="questions">
-      <h2 id="questions">엔트리 바이브코딩, 자주 묻는 질문</h2>
+      <h2 id="questions">자주 묻는 질문</h2>
 
       <article class="answer" aria-labelledby="faq-what">
         <h3 id="faq-what"><a href="#faq-what">엔트리 바이브코딩은 무엇인가요?</a></h3>
-        <p>만들고 싶은 게임을 말로 설명하고 AI 코딩 도우미와 함께 엔트리 작품을 만드는 방법입니다.
-          이 안내에서는 <code>205sla/entry-vibe-coding</code> 저장소의 도구로 작품 파일을 만들고,
-          로컬 엔트리 편집기에서 불러와 실행하는 과정을 다룹니다.</p>
+        <p>만들고 싶은 작품을 말로 설명하고 AI 코딩 도우미와 함께 엔트리 작품을 만드는 방법입니다. 여기서는 <a href="https://github.com/205sla/entry-vibe-coding">entry-vibe-coding</a>의 도구로 게임, 이야기, 그림처럼 엔트리에서 고칠 수 있는 작품을 만듭니다.</p>
       </article>
 
       <article class="answer" aria-labelledby="faq-ai-tool">
         <h3 id="faq-ai-tool"><a href="#faq-ai-tool">어떤 AI 코딩 도우미가 필요한가요?</a></h3>
-        <p>PC의 작업 폴더에서 파일을 읽고 쓰며 터미널 명령을 실행할 수 있는 도구가 필요합니다.
-          Codex, Claude Code 등이 해당합니다. 작업 폴더를 연 뒤 저장소 링크와
-          <a href="#step1">환경 준비 프롬프트</a>를 전달하면 됩니다. 설치·검사 과정에서 실행 권한이나 인터넷 접속 승인이 필요할 수 있습니다.</p>
+        <p>Codex, Claude Code처럼 내 컴퓨터에서 폴더를 열고 파일을 저장하며 명령을 실행할 수 있는 도구가 필요합니다. 새 작품을 만들려면 작업 폴더에 파일을 쓸 권한이 있어야 합니다.</p>
       </article>
 
       <article class="answer" aria-labelledby="faq-requirements">
-        <h3 id="faq-requirements"><a href="#faq-requirements">처음 설치할 때 무엇이 필요한가요?</a></h3>
-        <p>컴퓨터, Node.js·npm, Git, tar와 인터넷 연결이 필요합니다. 이 저장소는 Node.js 22를 권장하며 최소 버전은 18.18입니다.
-          실행 검사에는 Playwright Chromium도 필요하고, <code>npm install</code> 다음에 설치합니다.
-          Linux에서는 브라우저 실행에 필요한 시스템 라이브러리를 추가로 설치해야 할 수 있습니다.</p>
-        <p class="answer-source">근거: <a href="https://github.com/205sla/entry-vibe-coding/blob/main/knowledge/17-cold-clone.md">새 환경 설치 조건</a></p>
+        <h3 id="faq-requirements"><a href="#faq-requirements">처음 설치할 때 어떤 명령을 쓰나요?</a></h3>
+        <p>도우미는 <a href="#need">준비물</a>을 확인하고 저장소 폴더에서 아래 순서로 실행합니다. 처음에는 <a href="#step1">환경 준비 요청</a>만 복사하면 됩니다.</p>
+        <ol class="commands">
+          <li><code>npm install</code>로 제작 도구를 설치합니다.</li>
+          <li><code>npm run setup</code>으로 엔트리 편집기에 필요한 파일을 받습니다.</li>
+          <li><code>npx playwright install chromium</code>으로 검사에 쓸 브라우저를 받습니다.</li>
+          <li><code>npm run verify:setup</code>으로 파일 구조, 편집기 부팅과 예제 조작을 확인합니다.</li>
+        </ol>
+        <p class="answer-source"><a href="https://github.com/205sla/entry-vibe-coding/blob/main/knowledge/17-cold-clone.md">설치 조건과 검사 범위</a></p>
       </article>
 
       <article class="answer" aria-labelledby="faq-setup-once">
         <h3 id="faq-setup-once"><a href="#faq-setup-once">새 작품을 만들 때마다 환경 준비를 다시 해야 하나요?</a></h3>
-        <p><strong>아니요. 한 번 환경 준비를 마친 작업 폴더에서는 반복할 필요가 없습니다.</strong>
-          작품 제작에 필요한 라이브러리와 엔트리 편집기 파일이 그 폴더에 설치되어 남아 있기 때문입니다.</p>
-        <p>다음에 다른 작품을 만들 때도 AI 코딩 도우미에서 <strong>같은 폴더</strong>를 열고
-          바로 <a href="#step2">게임 제작 프롬프트</a>를 입력하세요.
-          새 대화를 시작했다면 “이 폴더의 AGENTS.md와 CLAUDE.md를 읽고 새 작품을 만들어줘”라고 함께 알려 주세요.</p>
-        <p>다른 컴퓨터나 새 폴더에 저장소를 새로 받았다면 그곳에서는 환경 준비가 필요합니다.
-          기존 폴더도 설치 파일을 지웠거나 업데이트로 필요한 파일이 달라진 경우에는 다시 점검해야 합니다.</p>
-        <p class="answer-source">근거: <a href="https://github.com/205sla/entry-vibe-coding/blob/main/CLAUDE.md">환경 준비 — 처음 한 번</a> ·
-          <a href="https://github.com/205sla/entry-vibe-coding/blob/main/README.md">설치와 작품 제작 방법</a></p>
+        <p><strong>아니요. 준비를 마친 폴더에는 제작 도구와 편집기가 남아 있습니다.</strong> 그 안에서 새 대화를 열고 <a href="#step2">게임 만들기 요청</a>이나 내 아이디어를 보내세요. 이전 작품을 고칠 때는 작품 이름이나 마지막 파일 이름도 알려 주세요.</p>
+        <p>다른 컴퓨터에 새로 받았거나 설치 파일을 지웠다면 <a href="#existing">이미 받은 폴더용 요청</a>을 쓰세요. 버전을 바꾸려면 먼저 <a href="#update">작업 중인 파일을 확인하세요</a>.</p>
       </article>
 
       <article class="answer" aria-labelledby="faq-ent-file">
         <h3 id="faq-ent-file"><a href="#faq-ent-file">어떤 파일이 만들어지고, 어디에서 실행하나요?</a></h3>
-        <p>결과물은 엔트리 작품 파일인 <code>.ent</code>입니다.
-          <code>games/&lt;이름&gt;/&lt;이름&gt;_001.ent</code>처럼 저장하며 수정본은 번호를 늘려 별도 파일로 만듭니다.
-          <code>npm start</code>를 실행하고 <a href="http://localhost:3000">http://localhost:3000</a>의
-          로컬 편집기에서 파일을 불러와 실행·수정·저장할 수 있습니다.</p>
-        <p class="answer-source">근거: <a href="https://github.com/205sla/entry-vibe-coding/blob/main/README.md">프로젝트 사용 설명</a> ·
-          <a href="https://github.com/205sla/entry-vibe-coding/blob/main/CLAUDE.md">작품 파일 저장 규칙</a></p>
+        <p><code>games/작품명/작품명_001.ent</code>처럼 파일이 생깁니다. 고칠 때는 이전 파일을 두고 <code>_002.ent</code>, <code>_003.ent</code>로 번호를 올립니다. 도우미가 마지막으로 확인한 번호를 열어 보세요.</p>
+        <p>도우미에게 “<code>npm start</code>로 편집기를 열어 줘”라고 하세요. 서버가 켜지면 같은 컴퓨터에서 <a href="http://localhost:3000">로컬 편집기 열기</a>를 누르고 <strong>파일에서 불러오기</strong>를 선택하세요.</p>
+        <p>선택 창이 안 뜨면 편집기 위쪽의 <strong>파일 열기</strong>를 누르세요. 블록과 그림을 고친 뒤 <strong>내 컴퓨터에 저장</strong>을 눌러 새 이름으로 저장할 수 있습니다.</p>
+        <p>공식 <a href="https://playentry.org/download/offline">엔트리 오프라인</a> 앱이나 웹은 버전에 따라 동작이 다를 수 있습니다. 사용할 편집기에서도 파일을 열어 보세요.</p>
       </article>
 
       <article class="answer" aria-labelledby="faq-engine-build">
         <h3 id="faq-engine-build"><a href="#faq-engine-build">엔트리 엔진을 직접 빌드해야 하나요?</a></h3>
-        <p>직접 빌드할 필요가 없습니다. <code>npm run setup</code>이 이미 빌드된 엔트리 엔진과
-          편집기에 필요한 파일을 구성합니다. 설치가 실패하면 오류가 난 다운로드나 설정을 확인한 뒤 다시 실행합니다.</p>
-        <p class="answer-source">근거: <a href="https://github.com/205sla/entry-vibe-coding/blob/main/CLAUDE.md">환경 준비·엔진 사용 규칙</a></p>
+        <p><code>npm run setup</code>이 완성된 엔진을 받으므로 직접 빌드할 필요가 없습니다. 설치에 실패했다면 <a href="#stuck">마지막 오류를 확인하고 그 단계부터 다시 실행하세요</a>.</p>
       </article>
 
       <article class="answer" aria-labelledby="faq-verification">
         <h3 id="faq-verification"><a href="#faq-verification">AI가 만든 게임이 제대로 작동하는지 어떻게 확인하나요?</a></h3>
-        <p>파일 구조 검사에 이어 편집기에 불러와 실행하는 검사까지 진행합니다.
-          <code>node tools/play-check.mjs &lt;.ent 파일 경로&gt;</code>로 움직임과 키 입력 반응을 확인하고,
-          작품별 검사에서 점수·종료 조건 등이 요청과 맞는지 확인합니다.
-          AI에게 통과한 검사와 실행하지 못한 검사를 구분해 보고하도록 요청하세요.
-          직접 확인하려면 로컬 편집기에서 작품을 열고 실행 버튼을 누르면 됩니다.</p>
-        <p class="answer-source">근거: <a href="https://github.com/205sla/entry-vibe-coding/blob/main/CLAUDE.md">제작 사이클·검증 사다리</a></p>
+        <p>설치 검사는 기존 예제로 끝납니다. <strong>새 작품은 마지막 파일을 직접 열어 조작한 결과</strong>를 확인하세요. 사과를 한 번 받으면 정확히 1점이 오르고, 두 개를 놓쳐도 계속되며 세 번째에 끝나야 합니다. 끝난 뒤에도 점수가 그대로인지, 화면에서 점수와 안내가 보이는지 살펴보세요.</p>
+        <p>영상에서 나온 <code>play-check</code>는 첫 장면의 움직임과 키 반응을 관찰합니다. 점수와 종료는 작품별로 확인해야 합니다. 도우미에게 “최종 파일을 저장했다가 다시 열어 같은 동작을 확인하고, 검사하지 못한 부분도 알려 줘”라고 요청해 보세요.</p>
+        <p class="answer-source"><a href="https://github.com/205sla/entry-vibe-coding/blob/main/CLAUDE.md">CLAUDE.md의 제작 사이클과 검증 사다리</a> · <a href="https://github.com/205sla/entry-vibe-coding/blob/main/knowledge/05-host-editor.md">작품별 입력 검사</a></p>
       </article>
     </section>
 
     <section aria-labelledby="stuck">
       <h2 id="stuck">막힐 때</h2>
-
       <details class="faq">
-        <summary>PowerShell에서 "이 시스템에서 스크립트를 실행할 수 없으므로…"가 나와요</summary>
-        <p>Windows의 실행 정책 때문입니다. 설정을 바꿀 필요 없이 <code>npm</code> 대신 <code>npm.cmd</code>,
-          <code>npx</code> 대신 <code>npx.cmd</code>로 실행하면 됩니다. 위 프롬프트에 이미 들어 있어서 AI가 알아서 바꿉니다.</p>
+        <summary>PowerShell에서 “스크립트를 실행할 수 없으므로…”가 나와요</summary>
+        <p>실행 정책을 바꿀 필요가 없습니다. <code>npm.cmd</code>와 <code>npx.cmd</code>로 실행해 보세요. 예를 들어 <code>npm.cmd run verify:setup</code>으로 다시 확인합니다.</p>
       </details>
-
       <details class="faq">
-        <summary>AI가 명령 실행이나 인터넷 접속을 허용할지 물어봐요</summary>
-        <p>처음 설치할 때 npm, GitHub, 엔트리 사이트에서 파일을 내려받고 작업 폴더 밖(npm 캐시, 검사용 브라우저 폴더)에
-          저장해야 해서 허용이 필요합니다. Node.js나 git을 새로 설치할 때도 허용을 묻습니다.
-          허용하지 않으면 설치가 중간에 멈춥니다.</p>
+        <summary>AI가 인터넷 접속이나 파일 쓰기 권한을 요청해요</summary>
+        <p>설치 파일을 받거나 브라우저를 실행할 때, 작업 폴더 밖의 캐시에 저장할 때 승인이 필요할 수 있습니다. 실행할 명령과 대상 폴더를 확인하세요. 읽기 전용이라고 나오면 연 폴더가 맞는지, 어느 명령이 어떤 이유로 막혔는지 확인하세요.</p>
       </details>
-
       <details class="faq">
-        <summary>설치(setup)가 중간에 실패했어요</summary>
-        <p><code>npm run setup</code>은 여러 번 실행해도 안전합니다. 오류 메시지대로 조치한 뒤 다시 실행하게 하세요.
-          엔트리 엔진을 직접 빌드하려고 하면 멈추게 하세요 — 빌드는 필요 없습니다.</p>
+        <summary>설치나 검사 중에 오류가 났어요</summary>
+        <p>마지막 오류를 도우미에게 보여 주고 “실패한 단계의 원인을 고친 다음 그 단계부터 다시 확인해 줘”라고 하세요. <code>npm run setup</code>은 다시 실행할 수 있습니다. <code>verify:setup</code>이 없는 예전 버전이면 <a href="#update">업데이트 방법</a>을 확인하세요.</p>
       </details>
-
       <details class="faq">
-        <summary>Chromium(검사용 브라우저) 설치가 안 돼요</summary>
-        <p>작품 파일은 그래도 만들어집니다. 다만 실제로 실행해 보는 검사를 못 하므로, AI가 "런타임 검증 미수행 — 사유"를
-          보고에 적게 되어 있습니다. 이때는 <code>npm start</code>로 편집기를 열어 직접 실행해 보세요.</p>
+        <summary>Chromium을 설치했는데도 브라우저를 찾지 못해요</summary>
+        <p>설치한 계정과 검사할 때 쓰는 계정에서 같은 캐시를 읽을 수 있는지 확인하세요. Linux에서는 실행 라이브러리나 한글 글꼴도 필요할 수 있습니다. <a href="https://github.com/205sla/entry-vibe-coding/blob/main/knowledge/17-cold-clone.md">설치 문서</a>를 참고해 다시 검사하세요. 브라우저 실행이 막혔다면 파일 생성과 실행 확인을 구분하고 <a href="#faq-ent-file">편집기에서 직접 확인하세요</a>.</p>
       </details>
-
       <details class="faq">
-        <summary>검사 결과가 다 나왔는데 명령이 끝나지 않아요</summary>
-        <p>통과·실패 결과가 모두 출력됐다면 그 명령은 멈춰도 됩니다. 일부 환경에서 검사 도구가 결과를 출력한 뒤
-          종료되지 않는 경우가 있습니다. AI에게 "출력된 결과로 판단하고 다음으로 넘어가"라고 하세요.</p>
+        <summary>검사 결과가 보이는데 명령이 끝나지 않아요</summary>
+        <p>마지막으로 끝난 검사와 아직 실행 중인 명령을 확인하세요. 중단해야 한다면 해당 검사만 멈추고 원인을 고쳐 다시 실행하세요. 명령이 정상적으로 끝났는지 확인하기 전에는 통과로 볼 수 없습니다.</p>
       </details>
-
-      <details class="faq">
-        <summary>예전에 받아 둔 저장소 폴더가 있어요</summary>
-        <p>새 기능과 수정이 반영되도록 먼저 <code>git pull</code>을 실행하세요. git 명령을 찾을 수 없다고 나오면
-          git을 설치하거나, AI에게 "이 폴더에서 git pull 해줘"라고 부탁하세요.</p>
+      <details class="faq" id="update">
+        <summary>예전에 받은 폴더를 업데이트하고 싶어요</summary>
+        <p>도우미에게 <code>git status --short --branch</code>로 현재 브랜치와 변경된 파일을 확인해 달라고 하세요. 작업 중인 파일이 없는 <code>main</code>에서만 <code>git pull --ff-only</code>로 받고 <a href="#existing">기존 폴더용 요청</a>으로 설치를 점검하세요.</p>
+        <p>작업 중인 파일이 있거나 병합이 필요하면 그 폴더를 그대로 두세요. 다른 빈 폴더에 최신판을 받아도 됩니다.</p>
       </details>
-
       <details class="faq">
-        <summary>링크를 줬는데 AI가 문서를 안 읽고 바로 만들어요</summary>
-        <p>저장소 첫 화면 주소(<code>https://github.com/205sla/entry-vibe-coding</code>)를 줬는지 확인하세요.
-          그리고 "AGENTS.md를 먼저 읽고 그대로 따라 해줘"를 한 줄 덧붙이면 대부분 해결됩니다.</p>
+        <summary>AI가 프로젝트 문서를 찾지 못해요</summary>
+        <p>내려받은 <code>entry-vibe-coding</code> 폴더에서 “이 폴더의 AGENTS.md와 CLAUDE.md를 차례로 읽고 작업해 줘”라고 요청하세요. 영상에 나오는 제작 사이클과 검증 사다리도 이 문서에 있습니다.</p>
       </details>
     </section>
 
@@ -346,12 +302,14 @@ CLAUDE.md의 제작 사이클과 검증 사다리를 따르고, play-check 보�
         설치 명령과 작품 제작·검증 절차는 아래 프로젝트 문서를 기준으로 정리했습니다.</p>
       <ul class="source-list">
         <li><a href="https://github.com/205sla/entry-vibe-coding/blob/main/README.md">README — 설치와 사용 방법</a></li>
+        <li><a href="https://github.com/205sla/entry-vibe-coding/blob/main/AGENTS.md">AGENTS.md — 작업을 시작할 때 읽는 지침</a></li>
         <li><a href="https://github.com/205sla/entry-vibe-coding/blob/main/CLAUDE.md">CLAUDE.md — AI의 제작 절차와 검증 기준</a></li>
+        <li><a href="https://github.com/205sla/entry-vibe-coding/blob/main/knowledge/05-host-editor.md">작품별 검사 — 입력, 소리와 저장 후 다시 열기</a></li>
         <li><a href="https://github.com/205sla/entry-vibe-coding/blob/main/knowledge/17-cold-clone.md">새 환경 설치 문서 — 재현 조건과 알려진 한계</a></li>
         <li><a href="https://github.com/205sla/entry-vibe-coding/blob/main/knowledge/README.md">지식 문서 목차 — 작품 형식·블록·오류 해결</a></li>
       </ul>
-      <p class="note">내용 확인·수정: <time id="content-updated" datetime="2026-10-18">2026년 10월 18일</time> ·
-        <a href="https://github.com/205sla/entry-vibe-coding/tree/ee4709bdff441190a30782f2cd419a4463850874">확인한 문서 버전</a> ·
+      <p class="note">내용 확인일 <time id="content-updated" datetime="2026-12-14">2026년 12월 14일</time> ·
+        <a href="https://github.com/205sla/entry-vibe-coding/tree/f144309e4831d49f1f4275f0ca29a957892b6215">확인한 문서 버전</a> ·
         <a href="/llms.txt">텍스트로 보는 문서 안내</a></p>
     </section>
   </main>
