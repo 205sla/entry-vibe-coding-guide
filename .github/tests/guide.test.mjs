@@ -50,6 +50,8 @@ test('세 복사 버튼이 화면에 보이는 줄바꿈과 원문을 가리킨�
   }
   const existing = prompts.get('prompt-setup-short');
   assert.doesNotMatch(existing, /git (clone|pull|reset)/);
+  assert.match(existing, /node_modules가 있어도/);
+  assert.match(existing, /Node.*npm.*Git.*먼저 물어봐/);
   for (const text of [setup, existing]) {
     assert.match(text, /AGENTS\.md.*CLAUDE\.md/);
     assert.match(text, /작품은 .*만들지 마/);
@@ -66,7 +68,8 @@ test('설치 순서와 이미 받은 폴더의 갱신 방법을 안내한다', (
   const commands = html.match(/<ol class="commands">([\s\S]+?)<\/ol>/)[1];
   const steps = ['npm install', 'npm run setup', 'npx playwright install chromium', 'npm run verify:setup'];
   assert.deepEqual(captures(commands, /<code>(.+?)<\/code>/g), steps);
-  for (const doc of [llms, readme]) {
+  const existing = html.match(/<pre id="prompt-setup-short"[^>]*><code>([^<]+)<\/code>/)[1];
+  for (const doc of [existing, llms, readme]) {
     let index = -1;
     for (const step of steps) {
       const next = doc.indexOf(step, index + 1);
@@ -75,6 +78,7 @@ test('설치 순서와 이미 받은 폴더의 갱신 방법을 안내한다', (
     }
   }
   assert.match(html, /git status --short --branch[\s\S]*?git pull --ff-only/);
+  assert.match(html, /id="update"[\s\S]*?href="#existing"[\s\S]*?npm install/);
   assert.match(html, /play-check/);
   for (const text of [html, llms]) assert.doesNotMatch(text, /18\.18/);
 });
